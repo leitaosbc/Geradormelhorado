@@ -518,7 +518,7 @@
   <header class="app-header">
     <div>
       <h1>Devolutiva e Dicas Práticas ao Docente — SEDUC-SP</h1>
-      <p>Base pré-carregada da EE Profª Maria Ester das Neves Dutra Damásio — selecione o professor, preencha o componente e gere o PDF</p>
+      <p>Base pré-carregada da EE Profª Maria Ester das Neves Dutra Damásio — selecione o professor (com índices e disciplinas já carregados) e gere o PDF</p>
     </div>
     <button class="btn-print" onclick="gerarPDF()">Gerar / Imprimir PDF</button>
   </header>
@@ -561,7 +561,7 @@
 
       <div class="row-2">
         <div class="form-group">
-          <label for="disciplina">Componente (digitar aqui)</label>
+          <label for="disciplina">Componente Curricular</label>
           <input type="text" id="disciplina" class="highlight-input" placeholder="Ex: Matemática" oninput="agendarAtualizacao()">
         </div>
         <div class="form-group">
@@ -738,62 +738,62 @@
 
 <script>
   const professoresBase = [
-    { nome: "MARILZA SILVA VANDERLEI", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.58, metas: 1.72, estudantes: 7.01, gestor: 26.01, naoAvaliado: false },
-    { nome: "BEATRIZ AGUIDA GOMES", di: "1", cat: "O", bonus: "com", diario: 34.68, formacao: 5.00, metas: 4.23, estudantes: 8.99, gestor: 30.00, naoAvaliado: false },
-    { nome: "JULIANA FREIRE SOARES DA SILVA", di: "1", cat: "O", bonus: "sem", diario: 0.00, formacao: 5.00, metas: 0.00, estudantes: 7.45, gestor: 32.00, naoAvaliado: false },
-    { nome: "DENISE DOS SANTOS", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.08, metas: 1.49, estudantes: 9.37, gestor: 30.00, naoAvaliado: false },
-    { nome: "DORACY NOGUEIRA DE AGUIAR ALMEIDA", di: "1", cat: "F", bonus: "com", diario: 28.79, formacao: 6.50, metas: 0.00, estudantes: 7.02, gestor: 24.00, naoAvaliado: false },
-    { nome: "ANA PAULA BASTOS DE SOUZA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
-    { nome: "ILVANETE PEREIRA DE SOUZA GARCIA", di: "1", cat: "O", bonus: "com", diario: 22.84, formacao: 5.84, metas: 1.50, estudantes: 6.22, gestor: 24.00, naoAvaliado: false },
-    { nome: "LETICIA LIMA MANZANO DE FREITAS", di: "1", cat: "O", bonus: "sem", diario: 18.64, formacao: 1.73, metas: 0.00, estudantes: 7.93, gestor: 37.32, naoAvaliado: false },
-    { nome: "LUCINEIA CHAMA DE MELO", di: "1", cat: "O", bonus: "com", diario: 40.00, formacao: 0.00, metas: 7.14, estudantes: 8.65, gestor: 24.00, naoAvaliado: false },
-    { nome: "SHIRLEY CRISTINA MACHADO DIAS", di: "1", cat: "O", bonus: "com", diario: 18.38, formacao: 9.55, metas: 3.84, estudantes: 7.12, gestor: 30.00, naoAvaliado: false },
-    { nome: "SONIA CERQUEIRA PECIN", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.41, metas: 0.45, estudantes: 9.04, gestor: 30.00, naoAvaliado: false },
-    { nome: "MARCIO OLIVEIRA DA SILVA", di: "1", cat: "A", bonus: "com", diario: 39.14, formacao: 6.50, metas: 7.00, estudantes: 9.48, gestor: 27.99, naoAvaliado: false },
-    { nome: "ROBERT MIRANDA DE OLIVEIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 1.50, estudantes: 8.46, gestor: 27.99, naoAvaliado: false },
-    { nome: "ROSA FERREIRA DA SILVA", di: "1", cat: "F", bonus: "com", diario: 3.38, formacao: 9.50, metas: 10.00, estudantes: 6.49, gestor: 26.01, naoAvaliado: false },
-    { nome: "ANA LUCIA DE OLIVEIRA SANT ANNA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
-    { nome: "ALLAN FERRAZ SILVA", di: "1", cat: "O", bonus: "com", diario: 34.75, formacao: 9.49, metas: 7.56, estudantes: 8.15, gestor: 30.00, naoAvaliado: false },
-    { nome: "MARCIA REGINA ANTONIO", di: "3", cat: "O", bonus: "com", diario: 8.02, formacao: 6.33, metas: 3.48, estudantes: 9.02, gestor: 30.00, naoAvaliado: false },
-    { nome: "THOMAS DE SOUZA SILVA", di: "1", cat: "O", bonus: "com", diario: 0.00, formacao: 10.00, metas: 0.92, estudantes: 7.58, gestor: 24.99, naoAvaliado: false },
-    { nome: "GABRIEL DE ANDRADE RICARDO", di: "1", cat: "A", bonus: "com", diario: 5.71, formacao: 0.00, metas: 0.00, estudantes: 8.44, gestor: 29.01, naoAvaliado: false },
-    { nome: "JONATHAN MENDES DE OLIVEIRA DOS SANTOS", di: "1", cat: "O", bonus: "com", diario: 2.08, formacao: 6.24, metas: 0.00, estudantes: 9.14, gestor: 30.00, naoAvaliado: false },
-    { nome: "TISSIANE CRISTINA CASTRO DE BRITO", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
-    { nome: "ADRIANA MAGALHAES PEREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 10.00, metas: 7.00, estudantes: 7.92, gestor: 23.76, naoAvaliado: false },
-    { nome: "SOLANGE CABRAL LOPES GARCIA", di: "1", cat: "O", bonus: "com", diario: 16.61, formacao: 5.41, metas: 0.00, estudantes: 7.90, gestor: 24.00, naoAvaliado: false },
-    { nome: "ROGERIO EUGENIO BARBOSA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 5.79, metas: 1.50, estudantes: 8.01, gestor: 30.00, naoAvaliado: false },
-    { nome: "GLAUCO POLILLO DE JESUS", di: "1", cat: "F", bonus: "com", diario: 30.78, formacao: 3.00, metas: 0.00, estudantes: 9.04, gestor: 30.00, naoAvaliado: false },
-    { nome: "ALESSANDRA SIZINIO DA SILVA", di: "1", cat: "F", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
-    { nome: "KARINA SAMPAIO DE CARVALHO", di: "1", cat: "O", bonus: "com", diario: 18.92, formacao: 6.82, metas: 4.82, estudantes: 7.51, gestor: 30.00, naoAvaliado: false },
-    { nome: "RITA DE CASSIA CAMPOS DOS SANTOS", di: "2", cat: "O", bonus: "sem", diario: 37.42, formacao: 5.00, metas: 0.00, estudantes: 7.07, gestor: 40.00, naoAvaliado: false },
-    { nome: "CARLOS BRUNO PEREIRA ANDRADE", di: "2", cat: "A", bonus: "com", diario: 3.73, formacao: 3.16, metas: 1.50, estudantes: 9.25, gestor: 30.00, naoAvaliado: false },
-    { nome: "RANAN ROMEROS SILVA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 7.45, gestor: 27.00, naoAvaliado: false },
-    { nome: "AECIO GIVANILDO DE SOUSA BRAZ", di: "1", cat: "A", bonus: "com", diario: 30.60, formacao: 3.00, metas: 4.15, estudantes: 7.85, gestor: 30.00, naoAvaliado: false },
-    { nome: "NATHILA DESACO MARTINS DE MELLO CRISCI", di: "1", cat: "A", bonus: "com", diario: 6.04, formacao: 0.57, metas: 7.01, estudantes: 8.65, gestor: 27.99, naoAvaliado: false },
-    { nome: "GISELE QUEIROZ GOMES FUNO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 3.00, metas: 1.77, estudantes: 8.21, gestor: 30.00, naoAvaliado: false },
-    { nome: "CAMILA MARTINEZ QUEIROZ", di: "2", cat: "O", bonus: "com", diario: 28.88, formacao: 6.34, metas: 1.34, estudantes: 5.65, gestor: 21.00, naoAvaliado: false },
-    { nome: "MARIA CASSIA DE CARVALHO SANTOS", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.00, metas: 0.00, estudantes: 8.04, gestor: 24.00, naoAvaliado: false },
-    { nome: "DORACI AUGUSTA DOS SANTOS", di: "1", cat: "A", bonus: "com", diario: 16.92, formacao: 6.38, metas: 2.60, estudantes: 8.25, gestor: 30.00, naoAvaliado: false },
-    { nome: "ALESSANDRA PERPETUA DE OLIVEIRA CABRERA ARAUJO", di: "2", cat: "A", bonus: "com", diario: 18.38, formacao: 10.00, metas: 0.00, estudantes: 9.31, gestor: 30.00, naoAvaliado: false },
-    { nome: "ELAINE CRISTINA PINTO", di: "1", cat: "O", bonus: "com", diario: 39.25, formacao: 2.39, metas: 0.00, estudantes: 8.19, gestor: 30.00, naoAvaliado: false },
-    { nome: "LETICIA GOMES DO NASCIMENTO", di: "1", cat: "O", bonus: "com", diario: 24.90, formacao: 1.50, metas: 0.00, estudantes: 8.30, gestor: 29.01, naoAvaliado: false },
-    { nome: "GILSON GOMES DA SILVA", di: "1", cat: "F", bonus: "com", diario: 28.29, formacao: 5.17, metas: 1.97, estudantes: 8.59, gestor: 30.00, naoAvaliado: false },
-    { nome: "RITA DE CASSIA MORAES FERREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.66, metas: 1.49, estudantes: 7.86, gestor: 27.99, naoAvaliado: false },
-    { nome: "FRANCISCO LEITAO DE OLIVEIRA NETO", di: "1", cat: "A", bonus: "com", diario: 15.52, formacao: 10.00, metas: 1.49, estudantes: 9.40, gestor: 30.00, naoAvaliado: false },
-    { nome: "MARCELLE ANDRIETA DAMASCENO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.19, metas: 10.00, estudantes: 8.37, gestor: 27.99, naoAvaliado: false },
-    { nome: "LETÍCIA MARTINS BEZERRA DE LIMA", di: "1", cat: "O", bonus: "com", diario: 22.70, formacao: 9.00, metas: 1.20, estudantes: 8.73, gestor: 30.00, naoAvaliado: false },
-    { nome: "OLAVIO DE OLIVEIRA CONCEICAO", di: "1", cat: "A", bonus: "com", diario: 33.26, formacao: 6.00, metas: 4.37, estudantes: 9.26, gestor: 29.01, naoAvaliado: false },
-    { nome: "APARECIDA DE JESUS XAVIER LOPES", di: "1", cat: "O", bonus: "sem", diario: 34.24, formacao: 5.00, metas: 0.00, estudantes: 9.12, gestor: 37.32, naoAvaliado: false },
-    { nome: "WALLACCE LUANN DE AZEVEDO ROLIM", di: "3", cat: "A", bonus: "com", diario: 29.70, formacao: 9.58, metas: 10.00, estudantes: 8.82, gestor: 30.00, naoAvaliado: false },
-    { nome: "MARIA JOSE VIANA", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
-    { nome: "FELIPE DE JESUS FREDERICO ABREU", di: "2", cat: "A", bonus: "sem", diario: 36.59, formacao: 5.00, metas: 0.00, estudantes: 8.58, gestor: 40.00, naoAvaliado: false },
-    { nome: "RAFAEL SILVA NUNES", di: "2", cat: "A", bonus: "sem", diario: 10.62, formacao: 4.75, metas: 0.00, estudantes: 9.32, gestor: 40.00, naoAvaliado: false },
-    { nome: "PATRICIA APARECIDA HARDER GARRIDO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.91, metas: 3.98, estudantes: 8.95, gestor: 30.00, naoAvaliado: false },
-    { nome: "ROBERTA CRISTINA DA SILVA NUNES", di: "2", cat: "A", bonus: "com", diario: 16.42, formacao: 2.30, metas: 1.50, estudantes: 9.36, gestor: 30.00, naoAvaliado: false },
-    { nome: "ROSEMAREA APARECIDA SANTOS DE SÁ", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.83, metas: 0.00, estudantes: 8.15, gestor: 30.00, naoAvaliado: false },
-    { nome: "REGINA CLAUDIA REZENDE TELLES", di: "3", cat: "A", bonus: "com", diario: 25.40, formacao: 9.64, metas: 4.87, estudantes: 7.63, gestor: 30.00, naoAvaliado: false },
-    { nome: "RAQUEL DA SILVA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 3.50, metas: 1.94, estudantes: 7.07, gestor: 27.00, naoAvaliado: false },
-    { nome: "DANIELA LEITE", di: "1", cat: "A", bonus: "com", diario: 18.56, formacao: 9.67, metas: 7.05, estudantes: 9.08, gestor: 30.00, naoAvaliado: false }
+    { nome: "MARILZA SILVA VANDERLEI", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.58, metas: 1.72, estudantes: 7.01, gestor: 26.01, disciplina: "Ciências, Biologia", naoAvaliado: false },
+    { nome: "BEATRIZ AGUIDA GOMES", di: "1", cat: "O", bonus: "com", diario: 34.68, formacao: 5.00, metas: 4.23, estudantes: 8.99, gestor: 30.00, disciplina: "Educação Financeira, Química", naoAvaliado: false },
+    { nome: "JULIANA FREIRE SOARES DA SILVA", di: "1", cat: "O", bonus: "sem", diario: 0.00, formacao: 5.00, metas: 0.00, estudantes: 7.45, gestor: 32.00, disciplina: "Língua Portuguesa", naoAvaliado: false },
+    { nome: "DENISE DOS SANTOS", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.08, metas: 1.49, estudantes: 9.37, gestor: 30.00, disciplina: "Língua Inglesa, Redação e Leitura", naoAvaliado: false },
+    { nome: "DORACY NOGUEIRA DE AGUIAR ALMEIDA", di: "1", cat: "F", bonus: "com", diario: 28.79, formacao: 6.50, metas: 0.00, estudantes: 7.02, gestor: 24.00, disciplina: "Geografia, Filosofia", naoAvaliado: false },
+    { nome: "ANA PAULA BASTOS DE SOUZA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, disciplina: "Sociologia", naoAvaliado: true },
+    { nome: "ILVANETE PEREIRA DE SOUZA GARCIA", di: "1", cat: "O", bonus: "com", diario: 22.84, formacao: 5.84, metas: 1.50, estudantes: 6.22, gestor: 24.00, disciplina: "Arte, Língua Portuguesa", naoAvaliado: false },
+    { nome: "LETICIA LIMA MANZANO DE FREITAS", di: "1", cat: "O", bonus: "sem", diario: 18.64, formacao: 1.73, metas: 0.00, estudantes: 7.93, gestor: 37.32, disciplina: "Matemática, Educação Financeira, Orientação de Estudo – Matemática", naoAvaliado: false },
+    { nome: "LUCINEIA CHAMA DE MELO", di: "1", cat: "O", bonus: "com", diario: 40.00, formacao: 0.00, metas: 7.14, estudantes: 8.65, gestor: 24.00, disciplina: "Arte", naoAvaliado: false },
+    { nome: "SHIRLEY CRISTINA MACHADO DIAS", di: "1", cat: "O", bonus: "com", diario: 18.38, formacao: 9.55, metas: 3.84, estudantes: 7.12, gestor: 30.00, disciplina: "Ensino Colaborativo, Sala de Recursos Deficiência Intelectual, Tutoria Matemática Anos Finais, Ciências", naoAvaliado: false },
+    { nome: "SONIA CERQUEIRA PECIN", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.41, metas: 0.45, estudantes: 9.04, gestor: 30.00, disciplina: "Geografia, Projeto de Vida", naoAvaliado: false },
+    { nome: "MARCIO OLIVEIRA DA SILVA", di: "1", cat: "A", bonus: "com", diario: 39.14, formacao: 6.50, metas: 7.00, estudantes: 9.48, gestor: 27.99, disciplina: "Matemática", naoAvaliado: false },
+    { nome: "ROBERT MIRANDA DE OLIVEIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 1.50, estudantes: 8.46, gestor: 27.99, disciplina: "Educação Financeira, Matemática", naoAvaliado: false },
+    { nome: "ROSA FERREIRA DA SILVA", di: "1", cat: "F", bonus: "com", diario: 3.38, formacao: 9.50, metas: 10.00, estudantes: 6.49, gestor: 26.01, disciplina: "Orientação de Estudo – Língua Portuguesa, Redação e Leitura, Língua Portuguesa", naoAvaliado: false },
+    { nome: "ANA LUCIA DE OLIVEIRA SANT ANNA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, disciplina: "Educação Financeira", naoAvaliado: true },
+    { nome: "ALLAN FERRAZ SILVA", di: "1", cat: "O", bonus: "com", diario: 34.75, formacao: 9.49, metas: 7.56, estudantes: 8.15, gestor: 30.00, disciplina: "Física", naoAvaliado: false },
+    { nome: "MARCIA REGINA ANTONIO", di: "3", cat: "O", bonus: "com", diario: 8.02, formacao: 6.33, metas: 3.48, estudantes: 9.02, gestor: 30.00, disciplina: "Ciências", naoAvaliado: false },
+    { nome: "THOMAS DE SOUZA SILVA", di: "1", cat: "O", bonus: "com", diario: 0.00, formacao: 10.00, metas: 0.92, estudantes: 7.58, gestor: 24.99, disciplina: "Química", naoAvaliado: false },
+    { nome: "GABRIEL DE ANDRADE RICARDO", di: "1", cat: "A", bonus: "com", diario: 5.71, formacao: 0.00, metas: 0.00, estudantes: 8.44, gestor: 29.01, disciplina: "Sala de Leitura, Projeto de Vida, Geografia", naoAvaliado: false },
+    { nome: "JONATHAN MENDES DE OLIVEIRA DOS SANTOS", di: "1", cat: "O", bonus: "com", diario: 2.08, formacao: 6.24, metas: 0.00, estudantes: 9.14, gestor: 30.00, disciplina: "Desenho, Fotografia, Cinema, Tecnologia e Inovação", naoAvaliado: false },
+    { nome: "TISSIANE CRISTINA CASTRO DE BRITO", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, disciplina: "Educação Física", naoAvaliado: true },
+    { nome: "ADRIANA MAGALHAES PEREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 10.00, metas: 7.00, estudantes: 7.92, gestor: 23.76, disciplina: "", naoAvaliado: false },
+    { nome: "SOLANGE CABRAL LOPES GARCIA", di: "1", cat: "O", bonus: "com", diario: 16.61, formacao: 5.41, metas: 0.00, estudantes: 7.90, gestor: 24.00, disciplina: "", naoAvaliado: false },
+    { nome: "ROGERIO EUGENIO BARBOSA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 5.79, metas: 1.50, estudantes: 8.01, gestor: 30.00, disciplina: "Projeto de Vida, Tecnologia e Inovação, Arte", naoAvaliado: false },
+    { nome: "GLAUCO POLILLO DE JESUS", di: "1", cat: "F", bonus: "com", diario: 30.78, formacao: 3.00, metas: 0.00, estudantes: 9.04, gestor: 30.00, disciplina: "Orientação de Estudo – Língua Portuguesa, Língua Inglesa", naoAvaliado: false },
+    { nome: "ALESSANDRA SIZINIO DA SILVA", di: "1", cat: "F", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, disciplina: "", naoAvaliado: true },
+    { nome: "KARINA SAMPAIO DE CARVALHO", di: "1", cat: "O", bonus: "com", diario: 18.92, formacao: 6.82, metas: 4.82, estudantes: 7.51, gestor: 30.00, disciplina: "Língua Inglesa, Redação e Leitura", naoAvaliado: false },
+    { nome: "RITA DE CASSIA CAMPOS DOS SANTOS", di: "2", cat: "O", bonus: "sem", diario: 37.42, formacao: 5.00, metas: 0.00, estudantes: 7.07, gestor: 40.00, disciplina: "Educação Física", naoAvaliado: false },
+    { nome: "CARLOS BRUNO PEREIRA ANDRADE", di: "2", cat: "A", bonus: "com", diario: 3.73, formacao: 3.16, metas: 1.50, estudantes: 9.25, gestor: 30.00, disciplina: "História", naoAvaliado: false },
+    { nome: "RANAN ROMEROS SILVA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 7.45, gestor: 27.00, disciplina: "Projeto de Vida, História, Geografia", naoAvaliado: false },
+    { nome: "AECIO GIVANILDO DE SOUSA BRAZ", di: "1", cat: "A", bonus: "com", diario: 30.60, formacao: 3.00, metas: 4.15, estudantes: 7.85, gestor: 30.00, disciplina: "Geografia", naoAvaliado: false },
+    { nome: "NATHILA DESACO MARTINS DE MELLO CRISCI", di: "1", cat: "A", bonus: "com", diario: 6.04, formacao: 0.57, metas: 7.01, estudantes: 8.65, gestor: 27.99, disciplina: "História", naoAvaliado: false },
+    { nome: "GISELE QUEIROZ GOMES FUNO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 3.00, metas: 1.77, estudantes: 8.21, gestor: 30.00, disciplina: "Redação e Leitura, Língua Portuguesa", naoAvaliado: false },
+    { nome: "CAMILA MARTINEZ QUEIROZ", di: "2", cat: "O", bonus: "com", diario: 28.88, formacao: 6.34, metas: 1.34, estudantes: 5.65, gestor: 21.00, disciplina: "Educação Financeira", naoAvaliado: false },
+    { nome: "MARIA CASSIA DE CARVALHO SANTOS", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.00, metas: 0.00, estudantes: 8.04, gestor: 24.00, disciplina: "Orientação de Estudo – Língua Portuguesa, Língua Portuguesa, Redação e Leitura", naoAvaliado: false },
+    { nome: "DORACI AUGUSTA DOS SANTOS", di: "1", cat: "A", bonus: "com", diario: 16.92, formacao: 6.38, metas: 2.60, estudantes: 8.25, gestor: 30.00, disciplina: "Matemática, Orientação de Estudo – Matemática", naoAvaliado: false },
+    { nome: "ALESSANDRA PERPETUA DE OLIVEIRA CABRERA ARAUJO", di: "2", cat: "A", bonus: "com", diario: 18.38, formacao: 10.00, metas: 0.00, estudantes: 9.31, gestor: 30.00, disciplina: "Redação e Leitura, Língua Portuguesa", naoAvaliado: false },
+    { nome: "ELAINE CRISTINA PINTO", di: "1", cat: "O", bonus: "com", diario: 39.25, formacao: 2.39, metas: 0.00, estudantes: 8.19, gestor: 30.00, disciplina: "Ciências", naoAvaliado: false },
+    { nome: "LETICIA GOMES DO NASCIMENTO", di: "1", cat: "O", bonus: "com", diario: 24.90, formacao: 1.50, metas: 0.00, estudantes: 8.30, gestor: 29.01, disciplina: "Geografia, Expansão Noturno, Filosofia", naoAvaliado: false },
+    { nome: "GILSON GOMES DA SILVA", di: "1", cat: "F", bonus: "com", diario: 28.29, formacao: 5.17, metas: 1.97, estudantes: 8.59, gestor: 30.00, disciplina: "Ciências, Projeto de Vida, Educação Física, Filosofia", naoAvaliado: false },
+    { nome: "RITA DE CASSIA MORAES FERREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.66, metas: 1.49, estudantes: 7.86, gestor: 27.99, disciplina: "Orientação de Estudo – Língua Portuguesa, Língua Inglesa, Língua Portuguesa", naoAvaliado: false },
+    { nome: "FRANCISCO LEITAO DE OLIVEIRA NETO", di: "1", cat: "A", bonus: "com", diario: 15.52, formacao: 10.00, metas: 1.49, estudantes: 9.40, gestor: 30.00, disciplina: "Matemática, Orientação de Estudo – Matemática", naoAvaliado: false },
+    { nome: "MARCELLE ANDRIETA DAMASCENO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.19, metas: 10.00, estudantes: 8.37, gestor: 27.99, disciplina: "Ciências, Tecnologia e Inovação", naoAvaliado: false },
+    { nome: "LETÍCIA MARTINS BEZERRA DE LIMA", di: "1", cat: "O", bonus: "com", diario: 22.70, formacao: 9.00, metas: 1.20, estudantes: 8.73, gestor: 30.00, disciplina: "História", naoAvaliado: false },
+    { nome: "OLAVIO DE OLIVEIRA CONCEICAO", di: "1", cat: "A", bonus: "com", diario: 33.26, formacao: 6.00, metas: 4.37, estudantes: 9.26, gestor: 29.01, disciplina: "Educação Financeira, Matemática", naoAvaliado: false },
+    { nome: "APARECIDA DE JESUS XAVIER LOPES", di: "1", cat: "O", bonus: "sem", diario: 34.24, formacao: 5.00, metas: 0.00, estudantes: 9.12, gestor: 37.32, disciplina: "Matemática, Educação Financeira", naoAvaliado: false },
+    { nome: "WALLACCE LUANN DE AZEVEDO ROLIM", di: "3", cat: "A", bonus: "com", diario: 29.70, formacao: 9.58, metas: 10.00, estudantes: 8.82, gestor: 30.00, disciplina: "Matemática, Educação Financeira", naoAvaliado: false },
+    { nome: "MARIA JOSE VIANA", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, disciplina: "Língua Portuguesa, Redação e Leitura", naoAvaliado: true },
+    { nome: "FELIPE DE JESUS FREDERICO ABREU", di: "2", cat: "A", bonus: "sem", diario: 36.59, formacao: 5.00, metas: 0.00, estudantes: 8.58, gestor: 40.00, disciplina: "Orientação de Estudo – Matemática, Física, Educação Financeira", naoAvaliado: false },
+    { nome: "RAFAEL SILVA NUNES", di: "2", cat: "A", bonus: "sem", diario: 10.62, formacao: 4.75, metas: 0.00, estudantes: 9.32, gestor: 40.00, disciplina: "Física", naoAvaliado: false },
+    { nome: "PATRICIA APARECIDA HARDER GARRIDO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.91, metas: 3.98, estudantes: 8.95, gestor: 30.00, disciplina: "Matemática, Educação Financeira", naoAvaliado: false },
+    { nome: "ROBERTA CRISTINA DA SILVA NUNES", di: "2", cat: "A", bonus: "com", diario: 16.42, formacao: 2.30, metas: 1.50, estudantes: 9.36, gestor: 30.00, disciplina: "Educação Física", naoAvaliado: false },
+    { nome: "ROSEMAREA APARECIDA SANTOS DE SÁ", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.83, metas: 0.00, estudantes: 8.15, gestor: 30.00, disciplina: "Interlocutor de Libras", naoAvaliado: false },
+    { nome: "REGINA CLAUDIA REZENDE TELLES", di: "3", cat: "A", bonus: "com", diario: 25.40, formacao: 9.64, metas: 4.87, estudantes: 7.63, gestor: 30.00, disciplina: "Língua Portuguesa, Orientação de Estudo – Língua Portuguesa", naoAvaliado: false },
+    { nome: "RAQUEL DA SILVA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 3.50, metas: 1.94, estudantes: 7.07, gestor: 27.00, disciplina: "Língua Portuguesa, Redação e Leitura", naoAvaliado: false },
+    { nome: "DANIELA LEITE", di: "1", cat: "A", bonus: "com", diario: 18.56, formacao: 9.67, metas: 7.05, estudantes: 9.08, gestor: 30.00, disciplina: "Língua Portuguesa", naoAvaliado: false }
   ];
 
   const dicasPorItem = {
@@ -875,7 +875,7 @@
     registroNaoAvaliadoAtual = Boolean(prof.naoAvaliado);
     document.getElementById('bonusStatus').value = prof.bonus;
     document.getElementById('professor').value = `${prof.nome} (DI ${prof.di} • Cat. ${prof.cat})`;
-    document.getElementById('disciplina').value = '';
+    document.getElementById('disciplina').value = prof.disciplina || '';
     document.getElementById('val-diario').value = prof.diario;
     document.getElementById('val-formacao').value = prof.formacao;
     document.getElementById('val-metas').value = prof.metas;
