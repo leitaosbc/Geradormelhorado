@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Devolutiva e Dicas Práticas — EE Profª Maria Ester (2026)</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-light: #1d5b96;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --yellow: #a16207;
+      --yellow-bg: #fef9c3;
+      --yellow-border: #eab308;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --gray: #475569;
+      --gray-bg: #f1f5f9;
+      --gray-border: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 20px 28px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header.app-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header.app-header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .selector-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .selector-box label {
+      color: #1e3a8a;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .nav-prof {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .nav-prof button {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .nav-prof button:hover {
+      background: #bfdbfe;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .highlight-input {
+      border: 2px solid #0d9488 !important;
+      background: #f0fdfa;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .indicator-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .indicator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .indicator-header span.title {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .badge-max {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .indicator-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .indicator-input-row input {
+      width: 95px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .gap-info {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .total-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-box .label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .total-box .value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .farol-banner {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .farol-verde {
+      background-color: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .farol-amarelo {
+      background-color: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow);
+    }
+
+    .farol-vermelho {
+      background-color: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .farol-neutro {
+      background-color: var(--gray-bg);
+      border-color: var(--gray-border);
+      color: var(--gray);
+    }
+
+    .farol-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .farol-verde .farol-dot {
+      background-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .farol-amarelo .farol-dot {
+      background-color: #eab308;
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25);
+    }
+
+    .farol-vermelho .farol-dot {
+      background-color: #dc2626;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+    }
+
+    .farol-neutro .farol-dot {
+      background-color: #64748b;
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.25);
+    }
+
+    .farol-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .farol-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-print {
+      background: #0d9488;
+      color: white;
+    }
+
+    .doc-panel {
+      background: white;
+      padding: 34px 38px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .doc-header {
+      text-align: center;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .doc-header .gov {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .doc-header h3 {
+      font-size: 1.18rem;
+      margin-top: 4px;
+      color: #0f172a;
+    }
+
+    .doc-farol-box {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .doc-meta-table, .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .doc-meta-table td, .summary-table th, .summary-table td {
+      border: 1px solid #94a3b8;
+      padding: 7px 10px;
+    }
+
+    .summary-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .summary-table td.num, .summary-table th.num {
+      text-align: center;
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-block h4 {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .tip-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .tip-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delta-pill {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .editable-area {
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .editable-area ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .editable-area li {
+      margin-bottom: 4px;
+    }
+
+    .hint-edit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .sig-line {
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: white;
+        padding: 0;
+      }
+      header.app-header, .input-column, .no-print {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+      }
+      .doc-panel {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .editable-area {
+        border: none;
+        padding: 2px 0;
+      }
+      .tip-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="app-header">
+    <div>
+      <h1>Devolutiva e Dicas Práticas ao Docente — SEDUC-SP</h1>
+      <p>Base pré-carregada da EE Profª Maria Ester das Neves Dutra Damásio — selecione o professor, preencha o componente e gere o PDF</p>
+    </div>
+    <button class="btn-print" onclick="gerarPDF()">Gerar / Imprimir PDF</button>
+  </header>
+
+  <div class="layout">
+    <div class="panel input-column">
+      <div class="selector-box">
+        <label for="seletorProfessor">Selecionar Professor(a) do Levantamento (55 docentes)</label>
+        <select id="seletorProfessor" onchange="carregarProfessorSelecionado()"></select>
+        <div class="nav-prof">
+          <button type="button" onclick="navegarProfessor(-1)">← Anterior</button>
+          <button type="button" onclick="navegarProfessor(1)">Próximo →</button>
+        </div>
+      </div>
+
+      <h2>1. Calibragem e Dados</h2>
+
+      <div class="form-group">
+        <label for="bonusStatus">O professor teve bônus?</label>
+        <select id="bonusStatus" onchange="calibrarLimites()">
+          <option value="com">Sim — Com bônus (inclui Atingimento de Metas até 10%)</option>
+          <option value="sem">Não — Sem bônus (Trio Gestor vai até 40% e não há Metas)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="escola">Unidade Escolar</label>
+        <input type="text" id="escola" value="EE Profª Maria Ester das Neves Dutra Damásio" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="form-group">
+        <label for="diretor">Nome do(a) Diretor(a)</label>
+        <input type="text" id="diretor" placeholder="Digite o nome do(a) diretor(a)" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="form-group">
+        <label for="professor">Nome do(a) Professor(a)</label>
+        <input type="text" id="professor" placeholder="Ex: Maria Souza" oninput="agendarAtualizacao()">
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="disciplina">Componente (digitar aqui)</label>
+          <input type="text" id="disciplina" class="highlight-input" placeholder="Ex: Matemática" oninput="agendarAtualizacao()">
+        </div>
+        <div class="form-group">
+          <label for="periodo">Período</label>
+          <input type="text" id="periodo" value="2026" oninput="agendarAtualizacao()">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 18px;">2. Porcentagens Obtidas</h2>
+
+      <div class="indicator-card">
+        <div class="indicator-header">
+          <span class="title">1. Diário de Classe</span>
+          <span class="badge-max" id="max-badge-diario">Máx: 40%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-diario" min="0" max="40" step="0.01" value="0" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-diario">Faltam 40,00%</span>
+        </div>
+      </div>
+
+      <div class="indicator-card">
+        <div class="indicator-header">
+          <span class="title">2. Formação Continuada</span>
+          <span class="badge-max" id="max-badge-formacao">Máx: 10%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-formacao" min="0" max="10" step="0.01" value="0" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-formacao">Faltam 10,00%</span>
+        </div>
+      </div>
+
+      <div class="indicator-card" id="card-metas">
+        <div class="indicator-header">
+          <span class="title">3. Atingimento de Metas</span>
+          <span class="badge-max" id="max-badge-metas">Máx: 10%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-metas" min="0" max="10" step="0.01" value="0" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-metas">Faltam 10,00%</span>
+        </div>
+      </div>
+
+      <div class="indicator-card">
+        <div class="indicator-header">
+          <span class="title" id="titulo-estudantes">4. Avaliação dos Estudantes</span>
+          <span class="badge-max" id="max-badge-estudantes">Máx: 10%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-estudantes" min="0" max="10" step="0.01" value="0" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-estudantes">Faltam 10,00%</span>
+        </div>
+      </div>
+
+      <div class="indicator-card">
+        <div class="indicator-header">
+          <span class="title" id="titulo-gestor">5. Avaliação do Trio Gestor</span>
+          <span class="badge-max" id="max-badge-gestor">Máx: 30%</span>
+        </div>
+        <div class="indicator-input-row">
+          <input type="number" id="val-gestor" min="0" max="30" step="0.01" value="0" oninput="agendarAtualizacao()">
+          <span>%</span>
+          <span class="gap-info" id="gap-gestor">Faltam 30,00%</span>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <div>
+          <div class="label">Soma das Porcentagens</div>
+          <div class="label" id="total-max-texto" style="font-weight: 400;">Máximo possível: 100,00%</div>
+        </div>
+        <div class="value" id="soma-percentual">0,00%</div>
+      </div>
+
+      <div class="farol-banner farol-vermelho" id="painel-farol">
+        <div class="farol-left">
+          <span class="farol-dot"></span>
+          <div>
+            <div id="painel-farol-titulo">FAROL VERMELHO</div>
+            <div class="farol-sub" id="painel-farol-faixa">Abaixo de 50%</div>
+          </div>
+        </div>
+        <div id="painel-farol-pct">0,00%</div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" onclick="atualizarTudo()">Atualizar Dicas</button>
+        <button class="btn-secondary" onclick="zerarValores()">Zerar</button>
+      </div>
+    </div>
+
+    <div class="doc-panel">
+      <div class="hint-edit no-print">
+        <span>Clique em qualquer texto abaixo para ajustar antes de gerar o PDF para o professor.</span>
+      </div>
+
+      <div class="doc-header">
+        <div class="gov">Governo do Estado de São Paulo • Secretaria da Educação (SEDUC-SP)</div>
+        <h3>DEVOLUTIVA E DICAS PRÁTICAS AO DOCENTE</h3>
+      </div>
+
+      <div class="doc-farol-box farol-vermelho" id="doc-farol-box">
+        <div class="farol-left">
+          <span class="farol-dot"></span>
+          <span id="doc-farol-titulo">FAROL VERMELHO</span>
+        </div>
+        <span class="farol-sub" id="doc-farol-detalhe">Abaixo de 50% • Obtido: 0,00%</span>
+      </div>
+
+      <table class="doc-meta-table">
+        <tr>
+          <td colspan="2"><strong>Escola:</strong> <span id="doc-escola">EE Profª Maria Ester das Neves Dutra Damásio</span></td>
+        </tr>
+        <tr>
+          <td style="width: 58%;"><strong>Professor(a):</strong> <span id="doc-professor">___________________________________</span></td>
+          <td><strong>Componente:</strong> <span id="doc-disciplina">_________________</span></td>
+        </tr>
+        <tr>
+          <td><strong>Diretor(a):</strong> <span id="doc-diretor">___________________________________</span></td>
+          <td><strong>Período / Data:</strong> <span id="doc-periodo-data"></span></td>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>Enquadramento / Bônus:</strong> <span id="doc-bonus">Com bônus (teto 100%)</span></td>
+        </tr>
+      </table>
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Item Avaliado</th>
+            <th class="num">Obtido</th>
+            <th class="num">Máximo</th>
+            <th class="num">Margem para o Máximo</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+        <tfoot>
+          <tr style="background: #f8fafc; font-weight: 700;">
+            <td>TOTAL</td>
+            <td class="num" id="doc-total-obtido">0,00%</td>
+            <td class="num" id="doc-total-max">100,00%</td>
+            <td class="num" id="doc-total-falta">100,00%</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="section-block">
+        <h4>Resumo da Margem de Melhora</h4>
+        <div class="editable-area" contenteditable="true" id="doc-resumo-margem"></div>
+      </div>
+
+      <div class="section-block">
+        <h4>Dicas Práticas por Item</h4>
+        <div id="doc-dicas-container"></div>
+      </div>
+
+      <div class="signatures">
+        <div class="sig-line">
+          <strong id="sig-diretor">Diretor(a) Escolar</strong><br>
+          Assinatura
+        </div>
+        <div class="sig-line">
+          <strong id="sig-professor">Professor(a)</strong><br>
+          Ciente
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const professoresBase = [
+    { nome: "MARILZA SILVA VANDERLEI", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.58, metas: 1.72, estudantes: 7.01, gestor: 26.01, naoAvaliado: false },
+    { nome: "BEATRIZ AGUIDA GOMES", di: "1", cat: "O", bonus: "com", diario: 34.68, formacao: 5.00, metas: 4.23, estudantes: 8.99, gestor: 30.00, naoAvaliado: false },
+    { nome: "JULIANA FREIRE SOARES DA SILVA", di: "1", cat: "O", bonus: "sem", diario: 0.00, formacao: 5.00, metas: 0.00, estudantes: 7.45, gestor: 32.00, naoAvaliado: false },
+    { nome: "DENISE DOS SANTOS", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.08, metas: 1.49, estudantes: 9.37, gestor: 30.00, naoAvaliado: false },
+    { nome: "DORACY NOGUEIRA DE AGUIAR ALMEIDA", di: "1", cat: "F", bonus: "com", diario: 28.79, formacao: 6.50, metas: 0.00, estudantes: 7.02, gestor: 24.00, naoAvaliado: false },
+    { nome: "ANA PAULA BASTOS DE SOUZA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
+    { nome: "ILVANETE PEREIRA DE SOUZA GARCIA", di: "1", cat: "O", bonus: "com", diario: 22.84, formacao: 5.84, metas: 1.50, estudantes: 6.22, gestor: 24.00, naoAvaliado: false },
+    { nome: "LETICIA LIMA MANZANO DE FREITAS", di: "1", cat: "O", bonus: "sem", diario: 18.64, formacao: 1.73, metas: 0.00, estudantes: 7.93, gestor: 37.32, naoAvaliado: false },
+    { nome: "LUCINEIA CHAMA DE MELO", di: "1", cat: "O", bonus: "com", diario: 40.00, formacao: 0.00, metas: 7.14, estudantes: 8.65, gestor: 24.00, naoAvaliado: false },
+    { nome: "SHIRLEY CRISTINA MACHADO DIAS", di: "1", cat: "O", bonus: "com", diario: 18.38, formacao: 9.55, metas: 3.84, estudantes: 7.12, gestor: 30.00, naoAvaliado: false },
+    { nome: "SONIA CERQUEIRA PECIN", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.41, metas: 0.45, estudantes: 9.04, gestor: 30.00, naoAvaliado: false },
+    { nome: "MARCIO OLIVEIRA DA SILVA", di: "1", cat: "A", bonus: "com", diario: 39.14, formacao: 6.50, metas: 7.00, estudantes: 9.48, gestor: 27.99, naoAvaliado: false },
+    { nome: "ROBERT MIRANDA DE OLIVEIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 1.50, estudantes: 8.46, gestor: 27.99, naoAvaliado: false },
+    { nome: "ROSA FERREIRA DA SILVA", di: "1", cat: "F", bonus: "com", diario: 3.38, formacao: 9.50, metas: 10.00, estudantes: 6.49, gestor: 26.01, naoAvaliado: false },
+    { nome: "ANA LUCIA DE OLIVEIRA SANT ANNA", di: "1", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
+    { nome: "ALLAN FERRAZ SILVA", di: "1", cat: "O", bonus: "com", diario: 34.75, formacao: 9.49, metas: 7.56, estudantes: 8.15, gestor: 30.00, naoAvaliado: false },
+    { nome: "MARCIA REGINA ANTONIO", di: "3", cat: "O", bonus: "com", diario: 8.02, formacao: 6.33, metas: 3.48, estudantes: 9.02, gestor: 30.00, naoAvaliado: false },
+    { nome: "THOMAS DE SOUZA SILVA", di: "1", cat: "O", bonus: "com", diario: 0.00, formacao: 10.00, metas: 0.92, estudantes: 7.58, gestor: 24.99, naoAvaliado: false },
+    { nome: "GABRIEL DE ANDRADE RICARDO", di: "1", cat: "A", bonus: "com", diario: 5.71, formacao: 0.00, metas: 0.00, estudantes: 8.44, gestor: 29.01, naoAvaliado: false },
+    { nome: "JONATHAN MENDES DE OLIVEIRA DOS SANTOS", di: "1", cat: "O", bonus: "com", diario: 2.08, formacao: 6.24, metas: 0.00, estudantes: 9.14, gestor: 30.00, naoAvaliado: false },
+    { nome: "TISSIANE CRISTINA CASTRO DE BRITO", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
+    { nome: "ADRIANA MAGALHAES PEREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 10.00, metas: 7.00, estudantes: 7.92, gestor: 23.76, naoAvaliado: false },
+    { nome: "SOLANGE CABRAL LOPES GARCIA", di: "1", cat: "O", bonus: "com", diario: 16.61, formacao: 5.41, metas: 0.00, estudantes: 7.90, gestor: 24.00, naoAvaliado: false },
+    { nome: "ROGERIO EUGENIO BARBOSA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 5.79, metas: 1.50, estudantes: 8.01, gestor: 30.00, naoAvaliado: false },
+    { nome: "GLAUCO POLILLO DE JESUS", di: "1", cat: "F", bonus: "com", diario: 30.78, formacao: 3.00, metas: 0.00, estudantes: 9.04, gestor: 30.00, naoAvaliado: false },
+    { nome: "ALESSANDRA SIZINIO DA SILVA", di: "1", cat: "F", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
+    { nome: "KARINA SAMPAIO DE CARVALHO", di: "1", cat: "O", bonus: "com", diario: 18.92, formacao: 6.82, metas: 4.82, estudantes: 7.51, gestor: 30.00, naoAvaliado: false },
+    { nome: "RITA DE CASSIA CAMPOS DOS SANTOS", di: "2", cat: "O", bonus: "sem", diario: 37.42, formacao: 5.00, metas: 0.00, estudantes: 7.07, gestor: 40.00, naoAvaliado: false },
+    { nome: "CARLOS BRUNO PEREIRA ANDRADE", di: "2", cat: "A", bonus: "com", diario: 3.73, formacao: 3.16, metas: 1.50, estudantes: 9.25, gestor: 30.00, naoAvaliado: false },
+    { nome: "RANAN ROMEROS SILVA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 7.45, gestor: 27.00, naoAvaliado: false },
+    { nome: "AECIO GIVANILDO DE SOUSA BRAZ", di: "1", cat: "A", bonus: "com", diario: 30.60, formacao: 3.00, metas: 4.15, estudantes: 7.85, gestor: 30.00, naoAvaliado: false },
+    { nome: "NATHILA DESACO MARTINS DE MELLO CRISCI", di: "1", cat: "A", bonus: "com", diario: 6.04, formacao: 0.57, metas: 7.01, estudantes: 8.65, gestor: 27.99, naoAvaliado: false },
+    { nome: "GISELE QUEIROZ GOMES FUNO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 3.00, metas: 1.77, estudantes: 8.21, gestor: 30.00, naoAvaliado: false },
+    { nome: "CAMILA MARTINEZ QUEIROZ", di: "2", cat: "O", bonus: "com", diario: 28.88, formacao: 6.34, metas: 1.34, estudantes: 5.65, gestor: 21.00, naoAvaliado: false },
+    { nome: "MARIA CASSIA DE CARVALHO SANTOS", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 2.00, metas: 0.00, estudantes: 8.04, gestor: 24.00, naoAvaliado: false },
+    { nome: "DORACI AUGUSTA DOS SANTOS", di: "1", cat: "A", bonus: "com", diario: 16.92, formacao: 6.38, metas: 2.60, estudantes: 8.25, gestor: 30.00, naoAvaliado: false },
+    { nome: "ALESSANDRA PERPETUA DE OLIVEIRA CABRERA ARAUJO", di: "2", cat: "A", bonus: "com", diario: 18.38, formacao: 10.00, metas: 0.00, estudantes: 9.31, gestor: 30.00, naoAvaliado: false },
+    { nome: "ELAINE CRISTINA PINTO", di: "1", cat: "O", bonus: "com", diario: 39.25, formacao: 2.39, metas: 0.00, estudantes: 8.19, gestor: 30.00, naoAvaliado: false },
+    { nome: "LETICIA GOMES DO NASCIMENTO", di: "1", cat: "O", bonus: "com", diario: 24.90, formacao: 1.50, metas: 0.00, estudantes: 8.30, gestor: 29.01, naoAvaliado: false },
+    { nome: "GILSON GOMES DA SILVA", di: "1", cat: "F", bonus: "com", diario: 28.29, formacao: 5.17, metas: 1.97, estudantes: 8.59, gestor: 30.00, naoAvaliado: false },
+    { nome: "RITA DE CASSIA MORAES FERREIRA", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 9.66, metas: 1.49, estudantes: 7.86, gestor: 27.99, naoAvaliado: false },
+    { nome: "FRANCISCO LEITAO DE OLIVEIRA NETO", di: "1", cat: "A", bonus: "com", diario: 15.52, formacao: 10.00, metas: 1.49, estudantes: 9.40, gestor: 30.00, naoAvaliado: false },
+    { nome: "MARCELLE ANDRIETA DAMASCENO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.19, metas: 10.00, estudantes: 8.37, gestor: 27.99, naoAvaliado: false },
+    { nome: "LETÍCIA MARTINS BEZERRA DE LIMA", di: "1", cat: "O", bonus: "com", diario: 22.70, formacao: 9.00, metas: 1.20, estudantes: 8.73, gestor: 30.00, naoAvaliado: false },
+    { nome: "OLAVIO DE OLIVEIRA CONCEICAO", di: "1", cat: "A", bonus: "com", diario: 33.26, formacao: 6.00, metas: 4.37, estudantes: 9.26, gestor: 29.01, naoAvaliado: false },
+    { nome: "APARECIDA DE JESUS XAVIER LOPES", di: "1", cat: "O", bonus: "sem", diario: 34.24, formacao: 5.00, metas: 0.00, estudantes: 9.12, gestor: 37.32, naoAvaliado: false },
+    { nome: "WALLACCE LUANN DE AZEVEDO ROLIM", di: "3", cat: "A", bonus: "com", diario: 29.70, formacao: 9.58, metas: 10.00, estudantes: 8.82, gestor: 30.00, naoAvaliado: false },
+    { nome: "MARIA JOSE VIANA", di: "2", cat: "A", bonus: "sem", diario: 0.00, formacao: 0.00, metas: 0.00, estudantes: 0.00, gestor: 0.00, naoAvaliado: true },
+    { nome: "FELIPE DE JESUS FREDERICO ABREU", di: "2", cat: "A", bonus: "sem", diario: 36.59, formacao: 5.00, metas: 0.00, estudantes: 8.58, gestor: 40.00, naoAvaliado: false },
+    { nome: "RAFAEL SILVA NUNES", di: "2", cat: "A", bonus: "sem", diario: 10.62, formacao: 4.75, metas: 0.00, estudantes: 9.32, gestor: 40.00, naoAvaliado: false },
+    { nome: "PATRICIA APARECIDA HARDER GARRIDO", di: "1", cat: "A", bonus: "com", diario: 0.00, formacao: 5.91, metas: 3.98, estudantes: 8.95, gestor: 30.00, naoAvaliado: false },
+    { nome: "ROBERTA CRISTINA DA SILVA NUNES", di: "2", cat: "A", bonus: "com", diario: 16.42, formacao: 2.30, metas: 1.50, estudantes: 9.36, gestor: 30.00, naoAvaliado: false },
+    { nome: "ROSEMAREA APARECIDA SANTOS DE SÁ", di: "2", cat: "O", bonus: "com", diario: 0.00, formacao: 8.83, metas: 0.00, estudantes: 8.15, gestor: 30.00, naoAvaliado: false },
+    { nome: "REGINA CLAUDIA REZENDE TELLES", di: "3", cat: "A", bonus: "com", diario: 25.40, formacao: 9.64, metas: 4.87, estudantes: 7.63, gestor: 30.00, naoAvaliado: false },
+    { nome: "RAQUEL DA SILVA", di: "2", cat: "A", bonus: "com", diario: 0.00, formacao: 3.50, metas: 1.94, estudantes: 7.07, gestor: 27.00, naoAvaliado: false },
+    { nome: "DANIELA LEITE", di: "1", cat: "A", bonus: "com", diario: 18.56, formacao: 9.67, metas: 7.05, estudantes: 9.08, gestor: 30.00, naoAvaliado: false }
+  ];
+
+  const dicasPorItem = {
+    diario: {
+      nome: "Diário de Classe",
+      dicas: [
+        "Lembre-se de que o diário tem prazo de 5 dias corridos para preenchimento — não deixe passar da janela para não virar pendência.",
+        "Gere o relatório semanal para conferência e veja o que ficou para trás, checando principalmente registro de aula dupla e frequência não lançada.",
+        "Separe um momento curto toda semana para fechar chamada, aulas dadas e notas antes do fim do dia."
+      ],
+      ok: "Aqui está no teto. Seguir o prazo de 5 dias corridos e conferir o relatório semanal (aula dupla e frequência) ajuda a manter tudo em dia."
+    },
+    formacao: {
+      nome: "Formação Continuada",
+      dicas: [
+        "Faça o curso do Multiplica para ampliar o repertório prático e somar na formação do período.",
+        "Bloqueie dois blocos curtos na semana só para avançar nos cursos, em vez de deixar tudo para a reta final.",
+        "Escolha uma única ideia prática de cada módulo e aplique em uma aula já na semana seguinte.",
+        "Guarde o comprovante ou anote o que testou para facilitar na hora de prestar contas ou conversar no ATPC."
+      ],
+      ok: "Aqui está no teto. Seguir no ritmo regular evita acúmulo e facilita levar ideias práticas para a sala."
+    },
+    metas: {
+      nome: "Atingimento de Metas",
+      dicas: [
+        "Olhe os resultados das avaliações e escolha os 2 ou 3 tópicos com mais erro para puxar na revisão.",
+        "Reserve um tempo guiado em sala para começar as tarefas das plataformas com os alunos, evitando que fiquem zeradas.",
+        "Acompanhe toda semana quem não entrou na plataforma e faça um lembrete direto na turma."
+      ],
+      ok: "Aqui está no teto. Manter o olho nos dados das provas e na adesão às plataformas sustenta o resultado."
+    },
+    estudantes: {
+      nome: "Avaliação dos Estudantes",
+      dicas: [
+        "Faça uma checagem rápida com a turma no meio da aula ('quem travou até aqui?') antes de passar adiante.",
+        "Dê exemplos simples e próximos do dia a dia antes de exigir o exercício completo.",
+        "Pergunte de vez em quando o que ajudou mais a entender o assunto e repita o que funcionou."
+      ],
+      ok: "Aqui está no teto. Continuar ouvindo as dúvidas da turma no dia a dia ajuda a manter esse retorno alto."
+    },
+    gestor: {
+      nome: "Avaliação do Trio Gestor",
+      dicas: [
+        "Combine com a gestão pontos curtos e objetivos para observar na aula, sem tentar mudar tudo de uma vez.",
+        "Abra a aula deixando claro o que a turma vai fazer e feche nos últimos 5 minutos checando o que ficou.",
+        "Use a conversa pós-aula como troca prática: leve o que travou na turma e teste um ajuste na semana seguinte."
+      ],
+      ok: "Aqui está no teto. Vale manter o alinhamento de combinados e testar ajustes pontuais quando alguma turma pedir."
+    }
+  };
+
+  let timerAtualizacao = null;
+  let registroNaoAvaliadoAtual = false;
+  const DATA_HOJE = new Date().toLocaleDateString('pt-BR');
+
+  function popularSeletor() {
+    const sel = document.getElementById('seletorProfessor');
+    sel.innerHTML = professoresBase.map((p, idx) => {
+      const soma = p.diario + p.formacao + (p.bonus === 'com' ? p.metas : 0) + p.estudantes + p.gestor;
+      const tag = p.naoAvaliado ? 'Não avaliado' : `${soma.toFixed(2).replace('.', ',')}%`;
+      return `<option value="${idx}">${idx + 1}. ${p.nome} (DI ${p.di} • Cat. ${p.cat} • ${tag})</option>`;
+    }).join('');
+  }
+
+  function navegarProfessor(delta) {
+    const sel = document.getElementById('seletorProfessor');
+    let novoIdx = parseInt(sel.value, 10) + delta;
+    if (novoIdx < 0) novoIdx = professoresBase.length - 1;
+    if (novoIdx >= professoresBase.length) novoIdx = 0;
+    sel.value = String(novoIdx);
+    carregarProfessorSelecionado();
+  }
+
+  function carregarProfessorSelecionado() {
+    const idx = parseInt(document.getElementById('seletorProfessor').value, 10) || 0;
+    const prof = professoresBase[idx];
+    if (!prof) return;
+
+    registroNaoAvaliadoAtual = Boolean(prof.naoAvaliado);
+    document.getElementById('bonusStatus').value = prof.bonus;
+    document.getElementById('professor').value = `${prof.nome} (DI ${prof.di} • Cat. ${prof.cat})`;
+    document.getElementById('disciplina').value = '';
+    document.getElementById('val-diario').value = prof.diario;
+    document.getElementById('val-formacao').value = prof.formacao;
+    document.getElementById('val-metas').value = prof.metas;
+    document.getElementById('val-estudantes').value = prof.estudantes;
+    document.getElementById('val-gestor').value = prof.gestor;
+
+    calibrarLimites();
+    const campoDisc = document.getElementById('disciplina');
+    if (campoDisc) campoDisc.focus();
+  }
+
+  function getLimites() {
+    const temBonus = document.getElementById('bonusStatus').value === 'com';
+    return {
+      diario: 40,
+      formacao: 10,
+      metas: temBonus ? 10 : 0,
+      estudantes: 10,
+      gestor: temBonus ? 30 : 40
+    };
+  }
+
+  function obterFarol(pct) {
+    if (registroNaoAvaliadoAtual && pct === 0) {
+      return {
+        classe: 'farol-neutro',
+        nome: 'PROFISSIONAL NÃO AVALIADO',
+        faixa: 'Sem pontuação consolidada na etapa'
+      };
+    }
+    if (pct >= 80) {
+      return {
+        classe: 'farol-verde',
+        nome: 'FAROL VERDE',
+        faixa: 'Igual ou superior a 80% (80 pontos ou mais)'
+      };
+    }
+    if (pct >= 50) {
+      return {
+        classe: 'farol-amarelo',
+        nome: 'FAROL AMARELO',
+        faixa: 'A partir de 50% até menos de 80% (50 a 79,99 pontos)'
+      };
+    }
+    return {
+      classe: 'farol-vermelho',
+      nome: 'FAROL VERMELHO',
+      faixa: 'Abaixo de 50% (até 49,99 pontos)'
+    };
+  }
+
+  function formatarPct(num) {
+    const seguro = Number.isFinite(num) ? num : 0;
+    return seguro.toFixed(2).replace('.', ',') + '%';
+  }
+
+  function lerLimitado(id, maxPermitido) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const raw = String(el.value || '').replace(',', '.').trim();
+    if (raw === '') return 0;
+    let val = parseFloat(raw);
+    if (isNaN(val) || val < 0) val = 0;
+    if (val > maxPermitido) {
+      val = maxPermitido;
+      el.value = String(maxPermitido);
+    }
+    return val;
+  }
+
+  function agendarAtualizacao() {
+    if (timerAtualizacao) clearTimeout(timerAtualizacao);
+    timerAtualizacao = setTimeout(() => atualizarTudo(), 60);
+  }
+
+  function calibrarLimites() {
+    const limites = getLimites();
+    const temBonus = document.getElementById('bonusStatus').value === 'com';
+
+    document.getElementById('max-badge-diario').textContent = `Máx: ${limites.diario}%`;
+    document.getElementById('max-badge-formacao').textContent = `Máx: ${limites.formacao}%`;
+    document.getElementById('max-badge-metas').textContent = `Máx: ${limites.metas}%`;
+    document.getElementById('max-badge-estudantes').textContent = `Máx: ${limites.estudantes}%`;
+    document.getElementById('max-badge-gestor').textContent = `Máx: ${limites.gestor}%`;
+
+    document.getElementById('titulo-estudantes').textContent = temBonus
+      ? '4. Avaliação dos Estudantes'
+      : '3. Avaliação dos Estudantes';
+    document.getElementById('titulo-gestor').textContent = temBonus
+      ? '5. Avaliação do Trio Gestor'
+      : '4. Avaliação do Trio Gestor';
+
+    document.getElementById('val-diario').max = limites.diario;
+    document.getElementById('val-formacao').max = limites.formacao;
+    document.getElementById('val-metas').max = limites.metas;
+    document.getElementById('val-estudantes').max = limites.estudantes;
+    document.getElementById('val-gestor').max = limites.gestor;
+
+    document.getElementById('card-metas').style.display = temBonus ? 'block' : 'none';
+
+    const maxTotal = limites.diario + limites.formacao + limites.metas + limites.estudantes + limites.gestor;
+    document.getElementById('total-max-texto').textContent = `Máximo possível: ${formatarPct(maxTotal)}`;
+
+    atualizarTudo();
+  }
+
+  function atualizarTudo() {
+    if (timerAtualizacao) {
+      clearTimeout(timerAtualizacao);
+      timerAtualizacao = null;
+    }
+
+    const limites = getLimites();
+    const temBonus = document.getElementById('bonusStatus').value === 'com';
+
+    const valores = {
+      diario: lerLimitado('val-diario', limites.diario),
+      formacao: lerLimitado('val-formacao', limites.formacao),
+      metas: temBonus ? lerLimitado('val-metas', limites.metas) : 0,
+      estudantes: lerLimitado('val-estudantes', limites.estudantes),
+      gestor: lerLimitado('val-gestor', limites.gestor)
+    };
+
+    const itensAtivos = temBonus
+      ? ['diario', 'formacao', 'metas', 'estudantes', 'gestor']
+      : ['diario', 'formacao', 'estudantes', 'gestor'];
+
+    const itens = itensAtivos.map(chave => ({
+      chave,
+      nome: dicasPorItem[chave].nome,
+      obtido: valores[chave],
+      max: limites[chave],
+      falta: Math.max(0, Number((limites[chave] - valores[chave]).toFixed(2)))
+    }));
+
+    itens.forEach(item => {
+      document.getElementById(`gap-${item.chave}`).textContent =
+        item.falta === 0 ? 'No máximo' : `Faltam ${formatarPct(item.falta)}`;
+    });
+
+    const totalObtido = Number(itens.reduce((acc, i) => acc + i.obtido, 0).toFixed(2));
+    const totalMax = Number(itens.reduce((acc, i) => acc + i.max, 0).toFixed(2));
+    const totalFalta = Math.max(0, Number((totalMax - totalObtido).toFixed(2)));
+    const farol = obterFarol(totalObtido);
+
+    document.getElementById('soma-percentual').textContent = formatarPct(totalObtido);
+
+    const painelFarol = document.getElementById('painel-farol');
+    painelFarol.className = `farol-banner ${farol.classe}`;
+    document.getElementById('painel-farol-titulo').textContent = farol.nome;
+    document.getElementById('painel-farol-faixa').textContent = farol.faixa;
+    document.getElementById('painel-farol-pct').textContent = formatarPct(totalObtido);
+
+    const docFarol = document.getElementById('doc-farol-box');
+    docFarol.className = `doc-farol-box ${farol.classe}`;
+    document.getElementById('doc-farol-titulo').textContent = farol.nome;
+    document.getElementById('doc-farol-detalhe').textContent = `${farol.faixa} • Obtido: ${formatarPct(totalObtido)}`;
+
+    const diretorRaw = document.getElementById('diretor').value.trim();
+    const profRaw = document.getElementById('professor').value.trim();
+
+    document.getElementById('doc-escola').textContent = document.getElementById('escola').value || 'Não informada';
+    document.getElementById('doc-diretor').textContent = diretorRaw || '___________________________________';
+    document.getElementById('doc-professor').textContent = profRaw || '___________________________________';
+    document.getElementById('doc-disciplina').textContent = document.getElementById('disciplina').value || '_________________';
+    document.getElementById('doc-bonus').textContent = temBonus
+      ? 'Com bônus (teto 100%)'
+      : 'Sem bônus (teto 100% — Trio Gestor até 40%)';
+    const periodo = document.getElementById('periodo').value || '2026';
+    document.getElementById('doc-periodo-data').textContent = `${periodo} • ${DATA_HOJE}`;
+    document.getElementById('sig-diretor').textContent = diretorRaw || 'Diretor(a) Escolar';
+    document.getElementById('sig-professor').textContent = profRaw || 'Professor(a)';
+
+    const corpo = document.getElementById('corpo-tabela');
+    corpo.innerHTML = itens.map(item => `
+      <tr>
+        <td>${item.nome}</td>
+        <td class="num">${formatarPct(item.obtido)}</td>
+        <td class="num">${formatarPct(item.max)}</td>
+        <td class="num">${item.falta === 0 ? '0,00% (no teto)' : '+' + formatarPct(item.falta)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('doc-total-obtido').textContent = formatarPct(totalObtido);
+    document.getElementById('doc-total-max').textContent = formatarPct(totalMax);
+    document.getElementById('doc-total-falta').textContent = formatarPct(totalFalta);
+
+    const comMargem = itens
+      .filter(i => i.falta > 0)
+      .sort((a, b) => b.falta - a.falta);
+
+    let resumo = `Classificação: ${farol.nome} (${farol.faixa}). `;
+    if (registroNaoAvaliadoAtual && totalObtido === 0) {
+      resumo += 'Registro indicado como "Profissional não avaliado" no levantamento.';
+    } else if (comMargem.length === 0) {
+      resumo += `A soma atingiu ${formatarPct(totalObtido)} de ${formatarPct(totalMax)} possíveis. Todos os itens estão no limite máximo previsto.`;
+    } else {
+      const listaMargens = comMargem
+        .map(i => `${i.nome} (+${formatarPct(i.falta)} para chegar a ${formatarPct(i.max)})`)
+        .join('; ');
+      resumo += `O total está em ${formatarPct(totalObtido)} de ${formatarPct(totalMax)} possíveis, com margem de ${formatarPct(totalFalta)} para avançar. Onde há maior espaço para ganhar porcentagem: ${listaMargens}.`;
+    }
+    document.getElementById('doc-resumo-margem').textContent = resumo;
+
+    const dicasContainer = document.getElementById('doc-dicas-container');
+    dicasContainer.innerHTML = itens.map(item => {
+      const info = dicasPorItem[item.chave];
+      const pillText = item.falta === 0
+        ? `${formatarPct(item.obtido)} / ${formatarPct(item.max)} • No limite`
+        : `${formatarPct(item.obtido)} / ${formatarPct(item.max)} • Margem de +${formatarPct(item.falta)}`;
+      const conteudoHtml = item.falta === 0
+        ? `<p>${info.ok}</p>`
+        : `<ul>${info.dicas.map(d => `<li>${d}</li>`).join('')}</ul>`;
+
+      return `
+        <div class="tip-card">
+          <div class="tip-title">
+            <span>${info.nome}</span>
+            <span class="delta-pill">${pillText}</span>
+          </div>
+          <div class="editable-area" contenteditable="true">${conteudoHtml}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function zerarValores() {
+    registroNaoAvaliadoAtual = false;
+    document.getElementById('val-diario').value = 0;
+    document.getElementById('val-formacao').value = 0;
+    document.getElementById('val-metas').value = 0;
+    document.getElementById('val-estudantes').value = 0;
+    document.getElementById('val-gestor').value = 0;
+    atualizarTudo();
+  }
+
+  function gerarPDF() {
+    atualizarTudo();
+    window.print();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    popularSeletor();
+    carregarProfessorSelecionado();
+  });
+</script>
+
+</body>
+</html>
